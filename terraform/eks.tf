@@ -18,7 +18,7 @@ module "eks" {
 
   eks_managed_node_group_defaults = {          #these are default configurations for your managed node groups
     ami_type       = "AL2_x86_64"              #AL2_x86_64 is basically the 64bit x86 architecture
-    instance_types = ["t2.medium"]             #launch worker nodes of type ec2 and instance type is t2.medium
+    instance_types = ["m7i-flex.large"]             #launch worker nodes of type ec2 and instance type is t2.medium
     attach_cluster_primary_security_group = true   #cluster main security groups will be attached to worker nodes for connectivity
   }
 
@@ -27,7 +27,7 @@ module "eks" {
       min_size       = 1                       #minimum number of nodes in the group
       max_size       = 2                       #maximum number of nodes in the group
       desired_size   = 1                       #start with 1 node
-      instance_types = ["t2.medium"]           #ec2 type of instance for nodes
+      instance_types = ["m7i-flex.large"]           #ec2 type of instance for nodes
       capacity_type  = "SPOT"                  #use spot instances, the cheapest instances
       tags           = { ExtraTag = "helloworld" }   #custom tags applied to these ec2 instances
     }
