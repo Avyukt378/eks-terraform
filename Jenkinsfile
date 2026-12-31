@@ -6,8 +6,8 @@ pipeline {                                      //declaration that jenkins decla
     }
 
     environment {
-        AWS_ACCESS_KEY_ID     = credentials('AWS_ACCESS_KEY_ID')       //stored in Jenkins credentials
-        AWS_SECRET_ACCESS_KEY = credentials('AWS_SECRET_ACCESS_KEY')
+        AWS_ACCESS_KEY_ID     = credentials('AWS')       //stored in Jenkins credentials
+        AWS_SECRET_ACCESS_KEY = credentials('AWS_sec')
         AWS_DEFAULT_REGION    = 'ap-southeast-2'
     }
 
